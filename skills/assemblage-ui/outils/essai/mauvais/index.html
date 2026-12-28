@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord &mdash; Exemple fautif</title>
+<style>
+/* Page volontairement fautive : sert à vérifier que verifier.py attrape chaque faute. */
+body { font-family: "Police Absente", Arial, sans-serif; background: #111318; color: #eee; margin: 0; }
+.large { width: 1600px; padding: 20px; background: linear-gradient(90deg, #4f46e5, #06b6d4); }
+.carte { box-shadow: 0 10px 30px rgba(0,0,0,.4); padding: 16px; margin: 16px; }
+.point { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+.pilule { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="large">Synthèse &ndash; semaine 12</div>
+<div class="carte"><span class="point"></span> Serveur <span class="pilule">Actif</span></div>
+<script>console.error("erreur volontaire");</script>
+</body>
+</html>

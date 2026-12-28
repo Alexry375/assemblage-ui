@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir un créneau</title>
+<style>
+@font-face { font-family: "Instrument Sans"; src: url("polices/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; }
+:root { --encre: #161614; --gris: #64625b; --filet: #dcd9ce; --papier: #f8f7f2; --action: #9c3f1c; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Instrument Sans", sans-serif; color: var(--encre); background: var(--papier); font-size: 16px; line-height: 24px; }
+header { height: 64px; display: flex; align-items: center; padding: 0 calc(max(0px, (100% - 1120px) / 2) + 80px); border-bottom: 1px solid var(--filet); font-weight: 600; }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 80px; display: grid; grid-template-columns: 1fr 360px; gap: 64px; }
+.repere { color: var(--gris); font-size: 14px; }
+h1 { font-size: 44px; line-height: 48px; letter-spacing: -0.8px; font-weight: 600; margin: 8px 0 32px; }
+.jour { font-weight: 600; margin: 24px 0 12px; }
+.grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.creneau { height: 44px; border: 1px solid var(--filet); background: #fff; font: inherit; border-radius: 6px; cursor: pointer; }
+.creneau[aria-pressed="true"] { border: 2px solid var(--action); font-weight: 600; }
+aside { border-top: 2px solid var(--encre); padding-top: 20px; align-self: start; position: sticky; top: 24px; }
+.prix { font-size: 56px; line-height: 56px; letter-spacing: -1.5px; font-weight: 500; margin: 12px 0 4px; }
+.ligne { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--filet); color: var(--gris); }
+.ligne b { color: var(--encre); font-weight: 500; }
+.bouton { display: block; width: 100%; height: 52px; margin-top: 24px; border: 0; background: var(--action); color: #fff; font: inherit; font-weight: 600; border-radius: 6px; }
+footer { padding: 24px calc(max(0px, (100% - 1120px) / 2) + 80px) 40px; color: var(--gris); font-size: 13px; }
+@media (max-width: 700px) {
+  header { padding: 0 16px; }
+  main { grid-template-columns: 1fr; padding: 24px 16px 140px; gap: 24px; }
+  h1 { font-size: 32px; line-height: 36px; margin-bottom: 16px; }
+  .grille { grid-template-columns: repeat(3, 1fr); }
+  aside { position: fixed; left: 0; right: 0; bottom: 0; top: auto; background: #fff; border-top: 1px solid var(--filet); padding: 12px 16px 16px; }
+  aside .ligne, aside .repere { display: none; }
+  .prix { font-size: 28px; line-height: 32px; margin: 0; }
+  .bouton { margin-top: 10px; }
+  footer { padding: 0 16px 160px; }
+}
+</style>
+</head>
+<body>
+<header>Atelier de céramique</header>
+<main>
+  <section>
+    <p class="repere">Étape 2 sur 3</p>
+    <h1>Quand venez-vous ?</h1>
+    <div id="jours"></div>
+  </section>
+  <aside>
+    <p class="repere">Cours d'initiation, 2 h</p>
+    <p class="prix" id="total"></p>
+    <p class="ligne"><span>Créneau</span><b id="choix">à choisir</b></p>
+    <p class="ligne"><span>Payé aujourd'hui</span><b>0 €</b></p>
+    <button class="bouton" id="valider">Réserver ce créneau</button>
+  </aside>
+</main>
+<footer>Démonstration, données fictives</footer>
+<script>
+const jours = [["Mardi 12", ["10 h", "14 h", "16 h 30"]], ["Mercredi 13", ["9 h 30", "11 h", "14 h", "18 h"]], ["Jeudi 14", ["10 h", "17 h"]]];
+const prixParPersonne = 48, personnes = 2;
+document.getElementById("total").textContent = (prixParPersonne * personnes) + " €";
+const conteneur = document.getElementById("jours");
+for (const [jour, heures] of jours) {
+  const titre = document.createElement("p"); titre.className = "jour"; titre.textContent = jour; conteneur.append(titre);
+  const grille = document.createElement("div"); grille.className = "grille";
+  for (const h of heures) {
+    const b = document.createElement("button"); b.className = "creneau"; b.textContent = h; b.setAttribute("aria-pressed", "false");
+    b.onclick = () => { document.querySelectorAll(".creneau").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
+      document.getElementById("choix").textContent = jour + ", " + h; };
+    grille.append(b);
+  }
+  conteneur.append(grille);
+}
+</script>
+</body>
+</html>
