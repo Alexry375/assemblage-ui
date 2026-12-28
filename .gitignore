@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+skills/assemblage-ui/outils/essai/sorties/
+# Les captures de références tierces restent locales (droit d'auteur).
+references/
